@@ -1,0 +1,125 @@
+<!-- Top bar opcional, la puedes incluir si quieres la franja azul arriba -->
+<div class="navbar-top">
+  <div class="top-item"><i class="icon fa-solid fa-phone"></i> (01) 730-4555</div>
+  <div class="top-item">Smart Time</div>
+  <div class="top-item">¡Recomienda una familia y gana!</div>
+  <div class="top-item"><i class="icon fa-solid fa-users"></i> Innova Family</div>
+</div>
+
+<nav class="navbar-main">
+  <div class="navbar-inner">
+    <div class="navbar-main__left">
+      <a [routerLink]="['/home']"><img src="logo-innova.png" alt="Innova Schools Logo" class="navbar-logo" /></a>
+    </div>
+    <!-- Botón hamburguesa -->
+    <button class="navbar-hamburger" (click)="toggleMenuMobile()" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="navbar-main__center" [class.open]="isMenuOpen">
+      <ng-container *ngFor="let item of navbarItems; let i = index">
+        <div class="navbar-link-wrapper"
+             (click)="onMenuItemClick(i, item.submenu)">
+          <!-- Si tiene link, usa routerLink. Si no, previene el click -->
+          <ng-container *ngIf="item.link; else noLink">
+            <a
+              [routerLink]="item.link"
+              class="navbar-link"
+              [class.has-submenu]="item.submenu"
+              [attr.aria-expanded]="activeMenuIndex === i"
+              (click)="$event.stopPropagation()"
+            >
+              {{ item.text }}
+              <span *ngIf="item.submenu" class="arrow">&#9660;</span>
+            </a>
+          </ng-container>
+          <ng-template #noLink>
+            <a
+              class="navbar-link"
+              [class.has-submenu]="item.submenu"
+              [attr.aria-expanded]="activeMenuIndex === i"
+              href="javascript:void(0)"
+              (click)="item.submenu ? $event.preventDefault() : null"
+            >
+              {{ item.text }}
+              <span *ngIf="item.submenu" class="arrow">&#9660;</span>
+            </a>
+          </ng-template>
+          <!-- Submenú principal -->
+          <div class="navbar-dropdown"
+               *ngIf="item.submenu && activeMenuIndex === i"
+               (click)="$event.stopPropagation()">
+            <ng-container *ngFor="let sub of item.submenu; let j = index">
+              <div class="dropdown-item-wrapper" (click)="onSubMenuClick(j, sub.submenu)">
+                <ng-container *ngIf="sub.link; else noSubLink">
+                  <a [routerLink]="sub.link" class="dropdown-link" (click)="$event.stopPropagation()">
+                    {{ sub.text }}
+                    <span *ngIf="sub.submenu" class="arrow">&#9654;</span>
+                  </a>
+                </ng-container>
+                <ng-template #noSubLink>
+                  <a
+                    class="dropdown-link"
+                    href="javascript:void(0)"
+                    (click)="sub.submenu ? $event.preventDefault() : null"
+                  >
+                    {{ sub.text }}
+                    <span *ngIf="sub.submenu" class="arrow">&#9654;</span>
+                  </a>
+                </ng-template>
+                <!-- Sub-submenú -->
+                <div class="navbar-sub-dropdown"
+                     *ngIf="sub.submenu && activeSubMenuIndex === j"
+                     (click)="$event.stopPropagation()">
+                  <ng-container *ngFor="let sub2 of sub.submenu; let k = index">
+                    <div class="dropdown-item-wrapper" (click)="onSubSubMenuClick(k, sub2.submenu)">
+                      <ng-container *ngIf="sub2.link; else noSubSubLink">
+                        <a [routerLink]="sub2.link" class="dropdown-link" (click)="$event.stopPropagation()">
+                          {{ sub2.text }}
+                          <span *ngIf="sub2.submenu" class="arrow">&#9654;</span>
+                        </a>
+                      </ng-container>
+                      <ng-template #noSubSubLink>
+                        <a
+                          class="dropdown-link"
+                          href="javascript:void(0)"
+                          (click)="sub2.submenu ? $event.preventDefault() : null"
+                        >
+                          {{ sub2.text }}
+                          <span *ngIf="sub2.submenu" class="arrow">&#9654;</span>
+                        </a>
+                      </ng-template>
+                      <!-- Sub-sub-submenú -->
+                      <div class="navbar-sub-dropdown"
+                           *ngIf="sub2.submenu && activeSubSubMenuIndex === k"
+                           (click)="$event.stopPropagation()">
+                        <ng-container *ngFor="let sub3 of sub2.submenu">
+                          <a
+                            *ngIf="sub3.link; else noSubSubSubLink"
+                            [routerLink]="sub3.link"
+                            class="dropdown-link"
+                            (click)="$event.stopPropagation()"
+                          >
+                            {{ sub3.text }}
+                          </a>
+                          <ng-template #noSubSubSubLink>
+                            <a class="dropdown-link" href="javascript:void(0)">{{ sub3.text }}</a>
+                          </ng-template>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div class="navbar-main__right">
+      <button class="admission-btn">Iniciar Admisión 2026</button>
+    </div>
+  </div>
+</nav>
+<div class="navbar-underline"></div>
