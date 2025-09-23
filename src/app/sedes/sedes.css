@@ -1,0 +1,51 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #e7e7ea;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    background: #b3b3b7;
+    padding: 16px 0 16px 0;
+}
+.dropdown-provincias {
+    margin-left: 40px;
+    padding: 7px 20px 7px 10px;
+    border-radius: 3px;
+    border: 1px solid #d1d1d1;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+}
+.buscar-sedes {
+    margin-left: 10px;
+    padding: 7px 14px;
+    font-size: 14px;
+    border-radius: 3px;
+    border: 1px solid #d1d1d1;
+    width: 160px;
+}
+.btn-info {
+    background: #045389;
+    color: #fff;
+    border: none;
+    padding: 9px 30px;
+    border-radius: 2px;
+    font-size: 15px;
+    font-family: inherit;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-info:hover {
+    background: #003860;
+}
+.mapa-contenedor {
+    width: 100%;
+    min-height: 430px;
+    background: #fff;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+}

@@ -1,1 +1,94 @@
-<p>visita-guiada works!</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Visita Guiada para Nuevas Familias</title>
+  <link rel="stylesheet" href="visita-guiada.css">
+</head>
+<body>
+  <div class="container">
+    <h2>VISITA GUIADA PARA NUEVAS FAMILIAS</h2>
+    <p class="intro">
+      <i>
+        ¡Abrimos las puertas de nuestro colegio! Te esperamos para que conozcas más de nuestra Educación 360° y descubras los espacios donde tu hijo desarrollará sus habilidades al máximo. Déjanos tus datos y reserva una visita guiada:
+      </i>
+    </p>
+    <form>
+      <label for="nombres">Nombres</label>
+      <input type="text" id="nombres" name="nombres" required>
+
+      <div class="row">
+        <div class="col">
+          <label for="apellidoPaterno">Apellido Paterno</label>
+          <input type="text" id="apellidoPaterno" name="apellidoPaterno" required>
+        </div>
+        <div class="col">
+          <label for="apellidoMaterno">Apellido Materno</label>
+          <input type="text" id="apellidoMaterno" name="apellidoMaterno" required>
+        </div>
+      </div>
+
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" name="correo" required>
+      <small class="info">El correo ingresado debe tener el formato correcto (ejemplo@dominio.com)</small>
+
+      <label for="celular">Número de celular</label>
+      <input type="text" id="celular" name="celular" required>
+      <small class="info">El número de celular debe tener 9 dígitos de longitud</small>
+
+      <label for="tipoDocumento">Tipo de Documento</label>
+      <select id="tipoDocumento" name="tipoDocumento">
+        <option>DNI</option>
+        <option>CE</option>
+        <option>Pasaporte</option>
+      </select>
+
+      <label for="numeroDocumento">Número de documento</label>
+      <input type="text" id="numeroDocumento" name="numeroDocumento" required>
+      <small class="info">Por el tipo de documento seleccionado, el documento debe tener una longitud de 8 dígitos.</small>
+
+      <label for="gradoInteres">Grado de Interés</label>
+      <select id="gradoInteres" name="gradoInteres">
+        <option>Beginner</option>
+        <option>Elementary</option>
+        <option>High School</option>
+      </select>
+
+      <label for="ciudad">Ciudad</label>
+      <input type="text" id="ciudad" name="ciudad" required>
+
+      <label for="distrito">Distrito</label>
+      <input type="text" id="distrito" name="distrito" required>
+
+      <label for="sede">Sede</label>
+      <input type="text" id="sede" name="sede" required>
+
+      <label for="fechaAsistencia">Seleccionar fecha de asistencia</label>
+      <select id="fechaAsistencia" name="fechaAsistencia">
+        <option>Seleccione Visita Guiada</option>
+        <option>Fecha 1</option>
+        <option>Fecha 2</option>
+      </select>
+
+      <p class="legal">
+        La presente inscripción para esta visita guiada no presupone la existencia de vacantes en el grado/sede de su interés, ni tampoco asegura la obtención de vacantes. Las vacantes solo podrán ser reservadas por el padre de familia desde nuestra web <a href="https://admision.innovaschools.edu.pe/" target="_blank">https://admision.innovaschools.edu.pe/</a> de acuerdo a disponibilidad de la sede y está sujeta al cumplimiento del proceso y plazos estipulados dentro de los Términos y Condiciones del proceso de Admisión 2026.
+      </p>
+
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="privacidad" required>
+          <label for="privacidad">Acepto las políticas de privacidad. * (<a href="#">Ver</a>)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="infoEventos">
+          <label for="infoEventos">
+            Acepto recibir información útil sobre eventos y programas de Innova Schools para finalidades adicionales. Puedo darme de baja en cualquier momento.
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-registrar">Registrar</button>
+    </form>
+  </div>
+</body>
+</html>
