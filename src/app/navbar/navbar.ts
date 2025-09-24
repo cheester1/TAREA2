@@ -43,7 +43,7 @@ export class Navbar {
           ]
         },
         { text: 'Charlas digitales', link: '/charlas-digitales' },
-        { text: 'Visita guiada virtual', link: '/visita-guiada-virtual' },
+        { text: 'Visita Guiada', link: '/visita-guiada' },
         { text: 'Perfil de salida', link: '/perfil-salida' }
       ]
     },
